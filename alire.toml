@@ -1,0 +1,21 @@
+name = "hkdf_ada"
+description = "SPARK-proved HKDF (RFC 5869) - HKDF_SHA256 proved at Level 2"
+version = "0.1.0"
+
+authors = ["Baris Erdem"]
+maintainers = ["Baris Erdem <baris@erdem.dev>"]
+maintainers-logins = ["b-erdem"]
+licenses = "Apache-2.0"
+tags = ["hkdf", "rfc5869", "kdf", "cryptography", "spark", "embedded", "security"]
+
+[[depends-on]]
+hmac_ada = "~0.1.0"
+
+# DEV ONLY: Remove this pin before publishing to Alire index.
+# Requires hmac_ada to be published first.
+[[pins]]
+hmac_ada = { path = "../hmac_ada" }
+
+# To run SPARK proofs:
+#   alr with gnatprove
+#   alr exec -- gnatprove -P hkdf_ada.gpr -j0 --level=2 --timeout=120

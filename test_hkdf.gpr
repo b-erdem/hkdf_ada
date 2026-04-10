@@ -1,0 +1,36 @@
+--  Test runner for HKDF-SHA-256 RFC 5869 vectors.
+--
+--  Linux:   gprbuild -P test_hkdf.gpr -p
+--  macOS:   gprbuild -P test_hkdf.gpr -p \
+--             -XSDK=macos -XSDK_LIB="$(xcrun --show-sdk-path)/usr/lib"
+
+with "hkdf_ada";
+
+project Test_HKDF is
+
+   for Main use ("test_hkdf.adb");
+   for Object_Dir use "obj";
+   for Source_Dirs use ("test");
+   for Languages use ("Ada");
+
+   package Compiler is
+      for Switches ("Ada") use
+        ("-g", "-O2", "-gnatwa", "-gnatW8", "-gnatyM120",
+         "-gnat2022");
+   end Compiler;
+
+   type SDK_Type is ("macos", "none");
+   SDK : SDK_Type := External ("SDK", "none");
+
+   package Linker is
+      case SDK is
+         when "macos" =>
+            for Switches ("Ada") use
+              ("-L" & External ("SDK_LIB",
+                 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib"));
+         when "none" =>
+            for Switches ("Ada") use ();
+      end case;
+   end Linker;
+
+end Test_HKDF;
