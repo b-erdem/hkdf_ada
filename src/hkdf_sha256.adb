@@ -4,15 +4,14 @@ package body HKDF_SHA256 is
 
    pragma SPARK_Mode;
 
-   procedure Extract (Salt : Ada.Streams.Stream_Element_Array;
-                      IKM  : Ada.Streams.Stream_Element_Array;
+   procedure Extract (Salt : Byte_Array;
+                      IKM  : Byte_Array;
                       PRK  : out PRK_Type)
    is
-      use Ada.Streams;
    begin
       if Salt'Length = 0 then
          declare
-            Zero_Salt : constant Stream_Element_Array (1 .. Hash_Len) :=
+            Zero_Salt : constant Byte_Array (1 .. Hash_Len) :=
               [others => 0];
          begin
             HMAC_SHA256.Compute (Zero_Salt, IKM, PRK);
@@ -23,21 +22,21 @@ package body HKDF_SHA256 is
    end Extract;
 
    procedure Expand (PRK  : PRK_Type;
-                     Info : Ada.Streams.Stream_Element_Array;
-                     OKM  : out Ada.Streams.Stream_Element_Array)
+                     Info : Byte_Array;
+                     OKM  : out Byte_Array)
    is
-      use Ada.Streams;
+      use System.Storage_Elements;
 
       N : constant Natural :=
         Natural ((OKM'Length + Hash_Len - 1) / Hash_Len);
 
-      T_Prev : Stream_Element_Array (1 .. Hash_Len) := [others => 0];
-      T_Curr : Stream_Element_Array (1 .. Hash_Len);
-      Offset : Stream_Element_Offset := OKM'First;
+      T_Prev : Byte_Array (1 .. Hash_Len) := [others => 0];
+      T_Curr : Byte_Array (1 .. Hash_Len);
+      Offset : Storage_Offset := OKM'First;
 
       --  Reusable message buffer: T_prev(32) || info || counter(1).
       --  For I=1 only info || counter is used (starting at Hash_Len+1).
-      Msg : Stream_Element_Array
+      Msg : Byte_Array
         (1 .. Hash_Len + Info'Length + 1) := [others => 0];
    begin
       OKM := [others => 0];
@@ -46,13 +45,13 @@ package body HKDF_SHA256 is
          pragma Loop_Invariant (Offset >= OKM'First);
          pragma Loop_Invariant
            (Offset = OKM'First
-              + Stream_Element_Offset (I - 1) * Hash_Len);
+              + Storage_Offset (I - 1) * Hash_Len);
          pragma Loop_Invariant (Offset <= OKM'Last);
          pragma Loop_Invariant (I <= 255);
 
          --  Build message: [T_prev ||] info || counter
          Msg (Hash_Len + 1 .. Hash_Len + Info'Length) := Info;
-         Msg (Msg'Last) := Stream_Element (I);
+         Msg (Msg'Last) := Storage_Element (I);
 
          if I = 1 then
             --  T(1) = HMAC(PRK, info || counter)
@@ -69,10 +68,10 @@ package body HKDF_SHA256 is
 
          --  Copy relevant bytes to OKM
          declare
-            Remaining : constant Stream_Element_Offset :=
+            Remaining : constant Storage_Offset :=
               OKM'Last - Offset + 1;
-            Copy_Len  : constant Stream_Element_Offset :=
-              Stream_Element_Offset'Min (Hash_Len, Remaining);
+            Copy_Len  : constant Storage_Offset :=
+              Storage_Offset'Min (Hash_Len, Remaining);
          begin
             OKM (Offset .. Offset + Copy_Len - 1) :=
               T_Curr (1 .. Copy_Len);

@@ -18,6 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Checkout hmac_ada (sibling dependency)
+        uses: actions/checkout@v4
+        with:
+          repository: b-erdem/hmac_ada
+          path: ../hmac_ada
+
       - name: Install Alire
         uses: alire-project/setup-alire@v3
 

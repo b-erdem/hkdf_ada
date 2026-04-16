@@ -2,13 +2,13 @@
 
 SPARK-proved HKDF (RFC 5869) implementation in Ada/SPARK.
 
-**254/254 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
+**259/259 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
 
 ## Proof scope
 
 | Package | SPARK status |
 |---|---|
-| `HKDF_SHA256` | 100% proved at Level 2 (75 checks, 0 `pragma Assume`) |
+| `HKDF_SHA256` | 100% proved at Level 2 (80 checks, 0 `pragma Assume`) |
 | `HKDF` (generic) | `SPARK_Mode (Off)` -- unproved convenience layer |
 
 The generic `HKDF` package cannot be analyzed by gnatprove because generic
@@ -45,18 +45,16 @@ hkdf_ada = "~0.1.0"
 ## Usage
 
 ```ada
-with Ada.Streams;
+with System.Storage_Elements;  use System.Storage_Elements;
 with HKDF_SHA256;
 
 procedure Example is
-   use Ada.Streams;
-
-   IKM  : constant Stream_Element_Array := ...;  --  input keying material
-   Salt : constant Stream_Element_Array := ...;  --  optional salt
-   Info : constant Stream_Element_Array := ...;  --  context info
+   IKM  : constant Storage_Array := ...;  --  input keying material
+   Salt : constant Storage_Array := ...;  --  optional salt
+   Info : constant Storage_Array := ...;  --  context info
 
    PRK : HKDF_SHA256.PRK_Type;
-   OKM : Stream_Element_Array (1 .. 32);         --  desired output length
+   OKM : Storage_Array (1 .. 32);         --  desired output length
 begin
    --  Extract: PRK = HMAC-SHA-256(salt, IKM)
    HKDF_SHA256.Extract (Salt, IKM, PRK);
@@ -65,6 +63,10 @@ begin
    HKDF_SHA256.Expand (PRK, Info, OKM);
 end Example;
 ```
+
+`HKDF_SHA256.Byte_Array` is provided as a library-level alias for
+`System.Storage_Elements.Storage_Array` if you prefer not to `with
+System.Storage_Elements` directly.
 
 ## Build
 
