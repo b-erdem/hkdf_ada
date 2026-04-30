@@ -325,9 +325,22 @@ procedure Test_HKDF is
    --  Generic HKDF instantiation smoke test
    --  ---------------------------------------------------------------
    procedure Test_Generic is
+      --  Adapter: the generic formal expects a Storage_Array out parameter,
+      --  but HMAC_SHA256.Compute (>=0.2.0) writes a distinct HMAC_Digest.
+      procedure HMAC_Adapter
+        (Key     : Storage_Array;
+         Message : Storage_Array;
+         Digest  : out Storage_Array)
+      is
+         D : HMAC_SHA256.HMAC_Digest;
+      begin
+         HMAC_SHA256.Compute (Key, Message, D);
+         Digest := Storage_Array (D);
+      end HMAC_Adapter;
+
       package My_HKDF is new HKDF
-        (Hash_Length   => 32,
-         HMAC_Compute => HMAC_SHA256.Compute);
+        (Hash_Length  => 32,
+         HMAC_Compute => HMAC_Adapter);
 
       IKM : constant Storage_Array (1 .. 22) :=
         [16#0b#, 16#0b#, 16#0b#, 16#0b#, 16#0b#, 16#0b#, 16#0b#,

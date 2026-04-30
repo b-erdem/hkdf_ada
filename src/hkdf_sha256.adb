@@ -8,17 +8,19 @@ package body HKDF_SHA256 is
                       IKM  : Byte_Array;
                       PRK  : out PRK_Type)
    is
+      Digest : HMAC_SHA256.HMAC_Digest;
    begin
       if Salt'Length = 0 then
          declare
             Zero_Salt : constant Byte_Array (1 .. Hash_Len) :=
               [others => 0];
          begin
-            HMAC_SHA256.Compute (Zero_Salt, IKM, PRK);
+            HMAC_SHA256.Compute (Zero_Salt, IKM, Digest);
          end;
       else
-         HMAC_SHA256.Compute (Salt, IKM, PRK);
+         HMAC_SHA256.Compute (Salt, IKM, Digest);
       end if;
+      PRK := System.Storage_Elements.Storage_Array (Digest);
    end Extract;
 
    procedure Expand (PRK  : PRK_Type;
@@ -32,6 +34,7 @@ package body HKDF_SHA256 is
 
       T_Prev : Byte_Array (1 .. Hash_Len) := [others => 0];
       T_Curr : Byte_Array (1 .. Hash_Len);
+      Digest : HMAC_SHA256.HMAC_Digest;
       Offset : Storage_Offset := OKM'First;
 
       --  Reusable message buffer: T_prev(32) || info || counter(1).
@@ -59,12 +62,13 @@ package body HKDF_SHA256 is
             HMAC_SHA256.Compute
               (PRK,
                Msg (Hash_Len + 1 .. Msg'Last),
-               T_Curr);
+               Digest);
          else
             --  T(i) = HMAC(PRK, T(i-1) || info || counter)
             Msg (1 .. Hash_Len) := T_Prev;
-            HMAC_SHA256.Compute (PRK, Msg, T_Curr);
+            HMAC_SHA256.Compute (PRK, Msg, Digest);
          end if;
+         T_Curr := System.Storage_Elements.Storage_Array (Digest);
 
          --  Copy relevant bytes to OKM
          declare
@@ -90,6 +94,8 @@ package body HKDF_SHA256 is
       pragma Inspection_Point (T_Curr);
       Msg := [others => 0];
       pragma Inspection_Point (Msg);
+      Digest := [others => 0];
+      pragma Inspection_Point (Digest);
       pragma Warnings (On, "unused assignment");
    end Expand;
 

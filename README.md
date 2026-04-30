@@ -2,13 +2,13 @@
 
 SPARK-proved HKDF (RFC 5869) implementation in Ada/SPARK.
 
-**259/259 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
+**266/266 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
 
 ## Proof scope
 
 | Package | SPARK status |
 |---|---|
-| `HKDF_SHA256` | 100% proved at Level 2 (80 checks, 0 `pragma Assume`) |
+| `HKDF_SHA256` | 100% proved at Level 2 (84 checks, 0 `pragma Assume`) |
 | `HKDF` (generic) | `SPARK_Mode (Off)` -- unproved convenience layer |
 
 The generic `HKDF` package cannot be analyzed by gnatprove because generic
@@ -76,22 +76,27 @@ alr build
 
 ## Test
 
+Tests live in the nested `tests/` crate, which depends on the top-level
+crate via a local `path` pin. This keeps the published crate free of
+dev-only dependencies (`gnatprove`).
+
 ```bash
+cd tests
+
 # Linux
-alr exec -- gprbuild -P test_hkdf.gpr -p
+alr build
 ./obj/test_hkdf
 
 # macOS
-alr exec -- gprbuild -P test_hkdf.gpr -p \
-  -XSDK=macos -XSDK_LIB="$(xcrun --show-sdk-path)/usr/lib"
+alr build -- -XSDK=macos -XSDK_LIB="$(xcrun --show-sdk-path)/usr/lib"
 ./obj/test_hkdf
 ```
 
 ## SPARK proof
 
 ```bash
-alr with gnatprove
-alr exec -- gnatprove -P hkdf_ada.gpr -j0 --level=2 --timeout=120
+cd tests
+alr exec -- gnatprove -P ../hkdf_ada.gpr -j0 --level=2 --timeout=120
 ```
 
 ## Security notes
