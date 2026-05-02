@@ -11,7 +11,7 @@ Initial release.
 
 - HKDF Extract + Expand per RFC 5869
 - HKDF-SHA-256 concrete instantiation, 100% SPARK Level 2 proved
-  (266/266 checks, 0 `pragma Assume`, 0 justified, 0 unproved)
+  (264/264 checks, 0 `pragma Assume`, 0 justified, 0 unproved)
 - Generic HKDF package for other HMAC functions (unproved convenience layer)
 - Built on `hmac_ada ~0.2.0`. Uses its distinct `HMAC_Digest` type
   internally and converts to `Storage_Array` at the API boundary, so

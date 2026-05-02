@@ -2,7 +2,7 @@
 
 SPARK-proved HKDF (RFC 5869) implementation in Ada/SPARK.
 
-**266/266 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
+**264/264 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
 
 ## Proof scope
 

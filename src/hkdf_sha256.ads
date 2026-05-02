@@ -52,8 +52,6 @@ package HKDF_SHA256 is
                  SHA256.Max_Message_Bytes
                and then Interfaces.Unsigned_64 (IKM'Length) <=
                  SHA256.Max_Message_Bytes
-               and then Interfaces.Unsigned_64 (IKM'Length) <=
-                 SHA256.Max_Message_Bytes
                    - Interfaces.Unsigned_64 (SHA256.Block_Length),
           Depends => (PRK => (Salt, IKM));
    --  PRK = HMAC-SHA-256(salt, IKM)
