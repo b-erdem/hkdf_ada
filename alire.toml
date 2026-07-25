@@ -3,7 +3,7 @@ description = "SPARK-proved HKDF (RFC 5869) - HKDF_SHA256 proved at Level 2"
 version = "0.1.0"
 
 authors = ["Baris Erdem"]
-maintainers = ["Baris Erdem <baris@erdem.dev>"]
+maintainers = ["Baris Erdem <brserdem@proton.me>"]
 maintainers-logins = ["b-erdem"]
 licenses = "Apache-2.0"
 website = "https://github.com/b-erdem/hkdf_ada"
