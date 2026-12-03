@@ -2,7 +2,7 @@
 
 SPARK-proved HKDF (RFC 5869) implementation in Ada/SPARK.
 
-**264/264 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
+**246/246 SPARK checks proved, 0 assumptions, 0 warnings, Level 2.**
 
 ## Proof scope
 
@@ -21,7 +21,9 @@ other hash functions where SPARK proof is not needed.
 - HKDF Extract + Expand per RFC 5869
 - HKDF-SHA-256 concrete instantiation, 100% SPARK Level 2 proved
 - Generic HKDF package for other HMAC functions
-- No heap allocation -- `pragma Pure`, all stack-bounded
+- No heap allocation. `HKDF_SHA256.Expand` streams the context into HMAC
+  with fixed-size working storage. The generic `HKDF.Expand` takes a one-shot
+  HMAC callback and uses stack space proportional to the context length.
 - Passes all RFC 5869 Appendix A SHA-256 test vectors
 - Boundary-tested: OKM lengths 1, 32, 33, and 8160 (max)
 

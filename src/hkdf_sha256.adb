@@ -37,10 +37,7 @@ package body HKDF_SHA256 is
       Digest : HMAC_SHA256.HMAC_Digest;
       Offset : Storage_Offset := OKM'First;
 
-      --  Reusable message buffer: T_prev(32) || info || counter(1).
-      --  For I=1 only info || counter is used (starting at Hash_Len+1).
-      Msg : Byte_Array
-        (1 .. Hash_Len + Info'Length + 1) := [others => 0];
+      Ctx : HMAC_SHA256.Context;
    begin
       OKM := [others => 0];
 
@@ -52,22 +49,16 @@ package body HKDF_SHA256 is
          pragma Loop_Invariant (Offset <= OKM'Last);
          pragma Loop_Invariant (I <= 255);
 
-         --  Build message: [T_prev ||] info || counter
-         Msg (Hash_Len + 1 .. Hash_Len + Info'Length) := Info;
-         Msg (Msg'Last) := Storage_Element (I);
-
-         if I = 1 then
-            --  T(1) = HMAC(PRK, info || counter)
-            Msg (1 .. Hash_Len) := [others => 0];
-            HMAC_SHA256.Compute
-              (PRK,
-               Msg (Hash_Len + 1 .. Msg'Last),
-               Digest);
-         else
-            --  T(i) = HMAC(PRK, T(i-1) || info || counter)
-            Msg (1 .. Hash_Len) := T_Prev;
-            HMAC_SHA256.Compute (PRK, Msg, Digest);
+         HMAC_SHA256.Initialize (Ctx, PRK);
+         if I > 1 then
+            HMAC_SHA256.Update (Ctx, T_Prev);
          end if;
+         HMAC_SHA256.Update (Ctx, Info);
+         HMAC_SHA256.Update (Ctx, [1 => Storage_Element (I)]);
+         --  Finalize clears the context. Only the digest is used next.
+         pragma Warnings (Off, "is set by ""Finalize"" but not used after the call");
+         HMAC_SHA256.Finalize (Ctx, Digest);
+         pragma Warnings (On, "is set by ""Finalize"" but not used after the call");
          T_Curr := System.Storage_Elements.Storage_Array (Digest);
 
          --  Copy relevant bytes to OKM
@@ -92,8 +83,6 @@ package body HKDF_SHA256 is
       pragma Inspection_Point (T_Prev);
       T_Curr := [others => 0];
       pragma Inspection_Point (T_Curr);
-      Msg := [others => 0];
-      pragma Inspection_Point (Msg);
       Digest := [others => 0];
       pragma Inspection_Point (Digest);
       pragma Warnings (On, "unused assignment");
