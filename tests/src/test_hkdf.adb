@@ -1,3 +1,4 @@
+with Ada.Unchecked_Deallocation;
 with Ada.Command_Line;
 with Ada.Text_IO;
 with System.Storage_Elements;
@@ -248,6 +249,29 @@ procedure Test_HKDF is
    --  ---------------------------------------------------------------
    --  Max OKM length (L = 8160 = 255 * 32)
    --  ---------------------------------------------------------------
+   --  Independent output from Python's hmac.digest, RFC 5869 section 2.3.
+   procedure Test_Long_Info is
+      --  Keep the test fixture off the caller's stack.
+      type Info_Access is access Storage_Array;
+      procedure Free is new Ada.Unchecked_Deallocation (Storage_Array, Info_Access);
+      Info : Info_Access := new Storage_Array (17 .. 16 + 1024 * 1024);
+      PRK  : constant HKDF_SHA256.PRK_Type := [others => 0];
+      OKM  : Storage_Array (9 .. 41);
+      Want : constant Storage_Array (1 .. 33) :=
+        [16#D2#, 16#F9#, 16#E8#, 16#64#, 16#8F#, 16#90#, 16#6A#, 16#DC#,
+         16#7C#, 16#57#, 16#FE#, 16#57#, 16#47#, 16#AB#, 16#DE#, 16#37#,
+         16#FD#, 16#C0#, 16#4D#, 16#96#, 16#4A#, 16#6F#, 16#ED#, 16#F6#,
+         16#4A#, 16#DF#, 16#FE#, 16#82#, 16#CA#, 16#BB#, 16#30#, 16#F6#,
+         16#0B#];
+   begin
+      for B of Info.all loop
+         B := 16#A5#;
+      end loop;
+      HKDF_SHA256.Expand (PRK, Info.all, OKM);
+      Free (Info);
+      Check ("Expand with 1 MiB context and two output blocks", OKM, Want);
+   end Test_Long_Info;
+
    procedure Test_Max_OKM is
       PRK : constant HKDF_SHA256.PRK_Type :=
         [16#07#, 16#77#, 16#09#, 16#36#, 16#2c#, 16#2e#, 16#32#,
@@ -395,6 +419,7 @@ begin
    New_Line;
    Test_Boundary_OKM;
    New_Line;
+   Test_Long_Info;
    Test_Max_OKM;
    New_Line;
    Test_Salt_No_Info;

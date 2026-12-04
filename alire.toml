@@ -11,7 +11,7 @@ tags = ["hkdf", "rfc5869", "kdf", "cryptography", "spark", "embedded", "security
 
 long-description = """
 SPARK-proved HKDF (RFC 5869) for Ada 2022, built on `hmac_ada`. The
-HKDF-SHA-256 instantiation is fully proved at SPARK Level 2 (264 checks,
+HKDF-SHA-256 instantiation is fully proved at SPARK Level 2 (246 checks,
 zero `pragma Assume`). Uses `System.Storage_Elements.Storage_Array` for
 embedded and constrained-runtime (Light, ZFP) compatibility, no heap
 allocation, `pragma Pure`. A separate generic `HKDF` package provides an
