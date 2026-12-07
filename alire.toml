@@ -1,6 +1,6 @@
 name = "hkdf_ada"
 description = "SPARK-proved HKDF (RFC 5869) - HKDF_SHA256 proved at Level 2"
-version = "0.1.0"
+version = "0.1.1"
 
 authors = ["Baris Erdem"]
 maintainers = ["Baris Erdem <brserdem@proton.me>"]

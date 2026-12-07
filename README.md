@@ -37,7 +37,7 @@ Or add to your `alire.toml`:
 
 ```toml
 [[depends-on]]
-hkdf_ada = "~0.1.0"
+hkdf_ada = "~0.1.1"
 ```
 
 ## Dependencies
