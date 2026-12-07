@@ -1,0 +1,76 @@
+=========================
+Summary of SPARK analysis
+=========================
+
+-----------------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                              Provers   Justified   Unproved
+-----------------------------------------------------------------------------------------------------------
+Data Dependencies                 .           .                                    .           .          .
+Flow Dependencies                 4           4                                    .           .          .
+Initialization                   68          68                                    .           .          .
+Non-Aliasing                      .           .                                    .           .          .
+Run-time Checks                 114           .    114 (CVC5 2%, Trivial 2%, Z3 96%)           .          .
+Assertions                       12           .                 12 (CVC5 6%, Z3 94%)           .          .
+Functional Contracts             29           .     29 (CVC5 7%, Z3 92%, altergo 1%)           .          .
+LSP Verification                  .           .                                    .           .          .
+Termination                      19          19                                    .           .          .
+Concurrency                       .           .                                    .           .          .
+-----------------------------------------------------------------------------------------------------------
+Total                           246    91 (37%)                            155 (63%)           .          .
+
+
+max steps used for successful proof: 3960
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 5 units
+in unit hkdf, 0 subprograms and packages out of 0 analyzed
+flow analysis and proof skipped for this unit (generic unit is not analyzed)
+in unit hkdf_sha256, 3 subprograms and packages out of 3 analyzed
+  HKDF_SHA256 at hkdf_sha256.ads:15 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HKDF_SHA256.Expand at hkdf_sha256.ads:60 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (50 checks)
+  HKDF_SHA256.Extract at hkdf_sha256.ads:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (13 checks)
+in unit hmac, 0 subprograms and packages out of 0 analyzed
+flow analysis and proof skipped for this unit (generic unit is not analyzed)
+in unit hmac_sha256, 12 subprograms and packages out of 12 analyzed
+  HMAC_SHA256 at hmac_sha256.ads:5 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256."=" at hmac_sha256.ads:114 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+  HMAC_SHA256.Compute at hmac_sha256.ads:97 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (7 checks)
+  HMAC_SHA256.Context at hmac_sha256.ads:125 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256.Finalize at hmac_sha256.ads:86 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (4 checks)
+  HMAC_SHA256.Initialize at hmac_sha256.ads:48 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (15 checks)
+  HMAC_SHA256.Inner_Byte_Count at hmac_sha256.ads:42 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256.Inner_Is_Initialized at hmac_sha256.ads:36 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256.Is_Initialized at hmac_sha256.ads:33 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256.Outer_Byte_Count at hmac_sha256.ads:45 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256.Outer_Is_Initialized at hmac_sha256.ads:39 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  HMAC_SHA256.Update at hmac_sha256.ads:62 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (8 checks)
+in unit sha256, 20 subprograms and packages out of 20 analyzed
+  SHA256 at sha256.ads:4 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Ch at sha256.adb:35 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Context at sha256.ads:68 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Finalize at sha256.ads:52 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (26 checks)
+  SHA256.Get_Word at sha256.adb:61 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (11 checks)
+  SHA256.Initialize at sha256.ads:33 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  SHA256.Is_Initialized at sha256.ads:26 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Lower_Sigma0 at sha256.adb:47 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Lower_Sigma1 at sha256.adb:50 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Maj at sha256.adb:38 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Message_Byte_Count at sha256.ads:29 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.ROTR at sha256.adb:32 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.SHR at sha256.adb:29 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Set_BE64 at sha256.adb:166 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.To_SE at sha256.adb:57 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.To_U8 at sha256.adb:53 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Transform at sha256.adb:68 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Update at sha256.ads:37 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (15 checks)
+  SHA256.Upper_Sigma0 at sha256.adb:41 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  SHA256.Upper_Sigma1 at sha256.adb:44 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)

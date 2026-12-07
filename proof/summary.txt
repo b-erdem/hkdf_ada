@@ -1,0 +1,1 @@
+vcs=246 unproved=0 justified=0 level=2 provers=z3,cvc5,altergo date=2026-12-03
